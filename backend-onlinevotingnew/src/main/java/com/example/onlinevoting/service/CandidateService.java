@@ -12,6 +12,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CandidateService {
     private final CandidateRepository candidateRepository;
+    public List<Candidate> listByElectionId(Long electionId) {
+        return candidateRepository.findByElectionId(electionId);
+    }
 
     public List<Candidate> listAll(){ return candidateRepository.findAll(); }
     public Candidate add(Candidate c){ return candidateRepository.save(c); }

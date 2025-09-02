@@ -15,8 +15,16 @@ import java.util.List;
 public class CandidateController {
     private final CandidateService candidateService;
 
+    
+    
     @GetMapping
-    public List<Candidate> list(){ return candidateService.listAll(); }
+    public ResponseEntity<?> list(@RequestParam(required = false) Long electionId) {
+        if (electionId != null) {
+            return ResponseEntity.ok(candidateService.listByElectionId(electionId));
+        }
+        return ResponseEntity.ok(candidateService.listAll());
+    }
+
 
     @PostMapping
     public ResponseEntity<?> add(@RequestBody Candidate c){
